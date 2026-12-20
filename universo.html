@@ -22,214 +22,409 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=DM+Sans:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+#cronologia header,#cronologia  .filtros,#cronologia aside{text-align:center}
+#cronologia header{padding:42px 12px 25px}
+#cronologia header img{width:62px}
+#cronologia small,#cronologia aside,#cronologia button{font:11px monospace;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+#cronologia header small{display:block;margin:12px auto}
+#cronologia h1,#cronologia h2{font:500 clamp(30px,5vw,52px) Cinzel,Georgia,serif;margin:14px 0}
+#cronologia p{color:#b9b7b4;margin:0;line-height:1.55}
+#cronologia button{background:none;border:none;padding:12px;cursor:pointer;letter-spacing:1px;color:#b9b7b4;border-bottom:1px solid #37332f}
+#cronologia button[aria-pressed=true]{color:var(--gold);border-color:currentColor;background:#d5ae6a0a}
+#cronologia .registros{width:min(920px,94%);margin:38px auto;padding:1px 0 1px 38px;position:relative}
+#cronologia .registros:before,#cronologia .registros:after{content:'';position:absolute;left:10px;top:0;width:1px;height:100%;background:#433828}
+#cronologia .registros:after{height:var(--progress);background:var(--gold);box-shadow:0 0 10px #d5ae6a88}
+#cronologia details{--accent:var(--gold);position:relative;border:1px solid #38332c;background:#131316;margin:0 0 22px;border-radius:6px}
+#cronologia details:before{content:'';position:absolute;left:-35px;top:34px;width:10px;height:10px;border:1px solid var(--accent);border-radius:50%;z-index:1;box-shadow:0 0 0 5px #090a0d}
+#cronologia details[open],#cronologia details:hover{border-color:var(--accent)}
+#cronologia details[open]:before{background:var(--accent)}
+#cronologia .doc:before{border-radius:0;transform:rotate(45deg)}
+#cronologia summary{display:flex;align-items:center;gap:24px;cursor:pointer;padding-right:20px}
+#cronologia summary::-webkit-details-marker{display:none}
+#cronologia summary img{width:36%;object-fit:cover;object-position:center 32%;border-radius:5px 0 0 5px}
+#cronologia summary div{flex:1;padding:20px 0}
+#cronologia summary small,#cronologia summary:after{color:var(--accent)}
+#cronologia summary:after{content:'+';font:24px Georgia}
+#cronologia details[open] summary:after{content:'−'}
+#cronologia summary p{font-size:15px}
+#cronologia .dados{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff18;padding:17px 22px;font-size:14px;color:#bbb}
+#cronologia a{color:var(--accent);text-decoration:none}
+#cronologia a:hover{text-decoration:underline}
+#cronologia aside{margin:40px 0 80px}
+
+
+@media(max-width:670px){
+#cronologia .registros{padding-left:28px}
+#cronologia details:before{left:-25px}
+#cronologia summary{display:block;padding:0;position:relative}
+#cronologia summary div{padding:16px}
+#cronologia summary:after{position:absolute;bottom:10px;right:10px}
+#cronologia summary p{padding-right:16px}
+#cronologia button{padding:10px 6px;font-size:10px}
+#cronologia header{padding-top:25px}
+}
+
+
+section[id],#estadio,#cronologia details{scroll-margin-top:80px}
+
+.atalhos{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px}
+
+.atalhos a,#estadio a{color:var(--gold);font-size:14px;text-decoration:none;border-bottom:1px solid #b7986255;padding-bottom:3px}
+
+#estadio a{display:inline-block;margin-top:14px}
+
+#lugares .lore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+#lugares .lore-img{height:auto;aspect-ratio:16/9}
+
+#cronologia{background:radial-gradient(ellipse at top,#231e17,transparent 470px);padding-top:0}
+
+#cronologia header h2{font-size:clamp(28px,5vw,46px)}
+
+#cronologia summary h3{font:500 clamp(20px,3vw,26px) Cinzel,Georgia,serif;margin:7px 0}
+
+#cronologia .dados{line-height:1.55}
+
+#cronologia aside{margin-bottom:0}
+
+
+@media(max-width:670px){
+#lugares .lore-grid{grid-template-columns:1fr}
+.atalhos{gap:12px}
+.atalhos a{font-size:12px}
+}
+
+.atalhos{justify-content:center}
+
+@media(min-width:1000px){
+#personagens .character-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#personagens .lore-card{padding:12px}
+#personagens .lore-img{height:auto;aspect-ratio:4/5}
+}
+
+
+#cronologia details:before{background:var(--accent)}
+
+#cronologia details.doc{--accent:#ff7875;background:linear-gradient(105deg,#721e29,#48141c 48%,#310e15);border-color:#b73542}
+
+#cronologia details.doc:before{background:#ff4756;border-color:#ff4756}
+
+#cronologia details.doc:hover,#cronologia details.doc[open]{border-color:#ff6872}
+
+#cronologia details.doc summary{padding-left:0;border-left:0}
+
+#cronologia details.doc summary p{color:#edd3d4}
+
+#cronologia details summary img,#cronologia details.doc summary img{display:block;width:36%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;object-fit:cover;align-self:center;flex:none}
+
+
+@media(max-width:670px){
+
+ #cronologia details summary img,#cronologia details.doc summary img{width:100%;border-radius:5px 5px 0 0}
+
+ #cronologia details summary div{padding-right:32px}
+
+}
+
+
+.elenco-wrap{position:relative}
+
+#elenco{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;--largura:calc((100% - 48px)/5)}
+
+#elenco::-webkit-scrollbar{display:none}
+
+#elenco .lore-card{flex:0 0 var(--largura);min-width:0;scroll-snap-align:start;padding:12px;overflow-wrap:anywhere}
+
+#elenco .lore-img{height:auto;aspect-ratio:4/5}
+
+#elenco .sigla{display:grid;place-items:center;color:var(--gold);font:32px Cinzel,serif;background:radial-gradient(ellipse,#342a1d,#101014);border:1px solid var(--border)}
+
+.elenco-wrap .carousel-nav{display:flex}
+
+.elenco-wrap .carousel-nav:disabled{opacity:.35;cursor:default}
+
+
+@media(max-width:999px){
+#elenco{--largura:calc((100% - 36px)/4)}
+}
+
+
+@media(max-width:800px){
+#elenco{--largura:calc((100% - 24px)/3)}
+}
+
+
+@media(max-width:620px){
+#elenco{--largura:43%}
+}
+
+
+@media(max-width:460px){
+#elenco{--largura:68%}
+}
+
+
+#lugares .lore-card{display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:80px}
+
+#lugares .lore-desc{flex:1}
+
+#lugares .lore-card a{display:inline-block;margin-top:14px;color:var(--gold);font-size:14px;text-decoration:none;border-bottom:1px solid #b7986255;padding-bottom:3px}
+
+
+@media(min-width:850px){
+
+ #lugares .lore-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+ #lugares .lore-card{grid-column:span 2}
+
+ #lugares .lore-card:nth-child(-n+2){grid-column:span 3}
+
+}
+
+
+@media(min-width:671px) and (max-width:849px){
+#cidade{grid-column:span 2}
+}
+
+
+#cronologia details[hidden]{display:none}
+#cronologia summary{list-style:none}
+#cronologia .registros:after{pointer-events:none}
+#cronologia .registros:before{pointer-events:none}
+#elenco:focus-visible, #cronologia summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
 </head>
-<body>
-
+<body id="inicio">
 <nav>
-  <div class="wrap">
-    <div class="brand"><img class="mark" src="assets/logo-mark.png" alt="Room 27 Stories"> Room 27 Stories</div>
-    <div class="navlinks">
-      <a href="index.html">Início</a>
-      <a href="episodios.html">Capítulos</a>
-      <a href="universo.html" class="current">Universo</a>
-      <a href="sobre.html">Sobre</a>
-    </div>
-  </div>
+<div class="wrap">
+<div class="brand"><img alt="Room 27 Stories" class="mark" src="assets/logo-mark.png"/> Room 27 Stories</div>
+<div class="navlinks">
+<a href="index.html">Início</a>
+<a href="episodios.html">Capítulos</a>
+<a aria-current="page" class="current" href="#inicio">Universo</a>
+<a href="sobre.html">Sobre</a>
+</div>
+</div>
 </nav>
-
 <header class="hero page-hero">
-  <img class="page-hero-bg" src="assets/subscribe-banner.jpg" alt="">
-  <div class="page-hero-fade"></div>
-  <div class="wrap">
-    <div class="kicker">O UNIVERSO</div>
-    <h1>O Núcleo, os Portões e quem sobrevive entre eles</h1>
-    <p class="lede">Um mapa do que já foi revelado nos capítulos publicados — sem adiantar o que ainda está por vir.</p>
-  </div>
+<img alt="" class="page-hero-bg" src="assets/subscribe-banner.jpg"/>
+<div class="page-hero-fade"></div>
+<div class="wrap">
+<div class="kicker">O UNIVERSO</div>
+<h1>O Núcleo, os Portões e quem sobrevive entre eles</h1>
+<p class="lede">Um mapa do que já foi revelado nos capítulos publicados — sem adiantar o que ainda está por vir.</p><div class="atalhos"><a href="#nucleo">O Núcleo</a><a href="#maratona">Modo Maratona</a><a href="#cronologia">Cronologia</a><a href="#lugares">Lugares</a><a href="#personagens">Personagens</a></div>
+</div>
 </header>
-
-<section>
-  <div class="wrap">
-    <div class="editorial-intro">
-      <div class="section-head"><h2>O Núcleo</h2></div>
-      <p>O NIL — Núcleo de Inteligência Liminar — é uma divisão secreta que investiga fenômenos liminares e sobrenaturais que o mundo prefere não admitir que existem. Seus agentes atravessam os Portões do Inferno: uma passagem onde a água reflete e chama por quem cada pessoa perdeu — e nem todo mundo resiste a ela.</p>
-      <p>A primeira regra escrita do Núcleo, ainda hoje em vigor, nasceu de um desastre que aconteceu muito antes de Chris se tornar agente: <em>evitar contato prolongado com a água</em>.</p>
-    </div>
-  </div>
+<section id="nucleo">
+<div class="wrap">
+<div class="editorial-intro">
+<div class="section-head"><h2>O Núcleo</h2></div>
+<p>O NIL — Núcleo de Inteligência Liminar — é uma divisão secreta que investiga fenômenos liminares e sobrenaturais que o mundo prefere não admitir que existem. Seus agentes atravessam os Portões do Inferno: uma passagem onde a água reflete e chama por quem cada pessoa perdeu — e nem todo mundo resiste a ela.</p>
+<p>A primeira regra escrita do Núcleo, ainda hoje em vigor, nasceu de um desastre que aconteceu muito antes de Chris se tornar agente: <em>evitar contato prolongado com a água</em>.</p>
+</div>
+</div>
 </section>
+<div class="ornament-divider"><svg viewbox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="1" x1="0" x2="80" y1="8" y2="8"></line><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"></path><line stroke="currentColor" stroke-width="1" x1="120" x2="200" y1="8" y2="8"></line></svg></div>
+<section id="maratona">
+<div class="wrap">
+<div class="playlist-callout">
+<img alt="Modo Maratona — As Crônicas do Abismo" loading="lazy" src="assets/modo-maratona.jpg"/>
+<div class="playlist-callout-copy">
+<div class="subscribe-kicker">ORDEM CRONOLÓGICA</div>
+<h3>Entre no Modo Maratona</h3>
+<p>Ouça capítulos e Dossiês na ordem em que os acontecimentos se encaixam dentro do universo.</p>
+<a class="btn btn-primary" href="https://youtube.com/playlist?list=PLfdbxoCQj9qI&amp;si=ltoP2_b7OqqzTjTp" rel="noopener" target="_blank">Assistir à playlist</a>
+</div>
+</div>
+</div>
+</section>
+<div class="ornament-divider"><svg viewbox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="1" x1="0" x2="80" y1="8" y2="8"></line><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"></path><line stroke="currentColor" stroke-width="1" x1="120" x2="200" y1="8" y2="8"></line></svg></div>
+<section id="cronologia"><header><img alt="" src="assets/logo-mark.png"/><small>Núcleo de Inteligência Liminar</small><h2>Cronologia do Abismo</h2><p>Capítulos e dossiês na ordem dos acontecimentos.</p></header><div aria-label="Filtrar cronologia" class="filtros" role="group"><button aria-pressed="true" data-filter="todos">Todos · 11</button><button aria-pressed="false" data-filter="cap">Capítulos · 7</button><button aria-pressed="false" data-filter="doc">Dossiês · 4</button></div><div class="registros">
+    <details class="doc" id="r9">
+      <summary><img alt="" loading="lazy" src="assets/dossie02-cover.jpg" style="object-position:center 32%"/><div><small>Dossiê 02</small><h3>A Primeira Regra</h3><p>Passado indefinido, anterior a tudo. A origem da primeira regra do Núcleo.</p></div></summary>
+      <div class="dados"><span></span><a href="https://youtube.com/shorts/zdOzHu4Y1s4">Ouvir no YouTube →</a></div>
+    </details>
+    <details class="doc" id="r8">
+      <summary><img alt="" loading="lazy" src="assets/dossie01-cover.jpg" style="object-position:center 18%"/><div><small>Dossiê 01</small><h3>Vida Emprestada</h3><p>Tempo indefinido, anterior aos capítulos atuais. Um agente assume a identidade de um colega morto.</p></div></summary>
+      <div class="dados"><span></span><a href="https://youtube.com/shorts/h4WBbXjj-c8">Ouvir no YouTube →</a></div>
+    </details>
+    <details class="cap" id="r1">
+      <summary><img alt="" loading="lazy" src="assets/portoes-inferno.jpg"/><div><small>Capítulo 01</small><h3>Depois dos Portões</h3><p>Chris e Reeves atravessam os Portões do Inferno rumo ao St. Irvine.</p></div></summary>
+      <div class="dados"><span>Chris, Reeves</span><a href="capitulo-01.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="doc" id="r10">
+      <summary><img alt="" loading="lazy" src="assets/dossie03-cover.jpg" style="object-position:center 30%"/><div><small>Dossiê 03</small><h3>Arquivo 00:27</h3><p>Um arquivo apagado reaparece às 00:27 — depois da travessia e antes da missão a bordo do St. Irvine.</p></div></summary>
+      <div class="dados"><span></span><a href="https://youtube.com/shorts/saErcu6Up54">Ouvir no YouTube →</a></div>
+    </details>
+    <details class="cap" id="r2">
+      <summary><img alt="" loading="lazy" src="assets/saint-irvine-local.jpg"/><div><small>Capítulo 02</small><h3>Saint Irvine</h3><p>Uma missão de extração a bordo do navio se torna algo muito mais estranho.</p></div></summary>
+      <div class="dados"><span>Chris, Reeves, Digor</span><a href="capitulo-02.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="cap" id="r3">
+      <summary><img alt="" loading="lazy" src="assets/cena-03.jpg"/><div><small>Capítulo 03</small><h3>Antes que Anoiteça</h3><p>Um aviso simples. Uma cidade que parecia esperar por eles.</p></div></summary>
+      <div class="dados"><span>Chris, Reeves · <a href="#cidade">A cidade ↓</a></span><a href="capitulo-03.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="doc" id="r11">
+      <summary><img alt="" loading="lazy" src="assets/dossie04-cover.jpg" style="object-position:center 15%"/><div><small>Dossiê 04</small><h3>A Avaliação</h3><p>Depois de uma missão, uma avaliação de rotina toca no que ficou fora do relatório.</p></div></summary>
+      <div class="dados"><span></span><a href="https://www.youtube.com/shorts/3b0lQG-TCBc">Ouvir no YouTube →</a></div>
+    </details>
+    <details class="cap" id="r4">
+      <summary><img alt="" loading="lazy" src="assets/cena-04.jpg"/><div><small>Capítulo 04</small><h3>Perito Forense</h3><p>Uma mensagem de Digor leva Chris a um caso que nunca deveria ter voltado.</p></div></summary>
+      <div class="dados"><span>Chris, Digor, Guillermo Salvatierra, Carlos Valverde</span><a href="capitulo-04.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="cap" id="r5">
+      <summary><img alt="" loading="lazy" src="assets/cena-05.jpg"/><div><small>Capítulo 05</small><h3>Sala 27</h3><p>Um corredor de portas numeradas e nenhuma saída óbvia.</p></div></summary>
+      <div class="dados"><span>Chris</span><a href="capitulo-05.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="cap" id="r6" open="">
+      <summary><img alt="" loading="lazy" src="assets/estadio.jpg"/><div><small>Capítulo 06</small><h3>Enquanto o jogo continua</h3><p>No estádio, um grito de socorro se perde no meio da torcida.</p></div></summary>
+      <div class="dados"><span>Chris, Guillermo e Thomas Sullivan · <a href="#estadio">Estádio ↓</a></span><a href="capitulo-06.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="cap" id="r7">
+      <summary><img alt="" loading="lazy" src="assets/recanto-heroi.jpg"/><div><small>Capítulo 07</small><h3>Recanto do Herói</h3><p>Chris conhece Dalila. Rock investiga a morte do próprio pai.</p></div></summary>
+      <div class="dados"><span>Chris, Dalila e Rock</span><a href="https://youtu.be/DbxrKigx7EI">Ouvir no YouTube →</a></div>
+    </details></div><aside>◇   Registro em andamento…</aside></section>
+<div class="ornament-divider"><svg viewbox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="1" x1="0" x2="80" y1="8" y2="8"></line><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"></path><line stroke="currentColor" stroke-width="1" x1="120" x2="200" y1="8" y2="8"></line></svg></div>
+<section id="lugares">
+<div class="wrap">
+<div class="section-head"><h2>Lugares</h2></div>
+<div class="lore-grid">
 
-<div class="ornament-divider"><svg viewBox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="80" y2="8" stroke="currentColor" stroke-width="1"/><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"/><line x1="120" y1="8" x2="200" y2="8" stroke="currentColor" stroke-width="1"/></svg></div>
+      <div class="lore-card">
+<img alt="Os Portões do Inferno" class="lore-img" loading="lazy" src="assets/portoes-inferno.jpg"/>
+<h3>Portões do Inferno</h3>
+<div class="lore-role">Capítulo 1</div>
+<div class="lore-desc">A passagem de água entre penhascos que todo agente do Núcleo teme mais do que qualquer inimigo. A travessia é feita num barco de madeira escura, motor a diesel, sem nome pintado no casco.</div>
+<a href="#r1">Ver na cronologia ↑</a></div>
 
+      <div class="lore-card">
+<img alt="O navio Saint Irvine" class="lore-img" loading="lazy" src="assets/saint-irvine-local.jpg"/>
+<h3>St. Irvine</h3>
+<div class="lore-role">Capítulo 2</div>
+<div class="lore-desc">Um grande navio de cruzeiro onde a geografia interna se comporta de forma anômala perto das áreas afetadas pela água dos Portões.</div>
+<a href="#r2">Ver na cronologia ↑</a></div>
+
+      <div class="lore-card" id="cidade"><img alt="Moradores observam a rua de terra das portas e varandas ao anoitecer" class="lore-img" loading="lazy" src="assets/cidade.jpg"/><h3>A cidade</h3><div class="lore-role">Capítulo 3 · Antes que Anoiteça</div><div class="lore-desc">As luzes das casas se acendem antes que o céu escureça. Nas portas e nas varandas, os moradores observam a rua como se esperassem alguém.</div><a href="#r3">Ver na cronologia ↑</a></div>
+      <div class="lore-card" id="estadio"><img alt="Vista aérea do estádio ao entardecer" class="lore-img" loading="lazy" src="assets/estadio.jpg"/><h3>Estádio</h3><div class="lore-role">Capítulo 6</div><div class="lore-desc">Milhares de pessoas acompanham a partida nas arquibancadas. Nos corredores de serviço, um pedido de socorro se perde no barulho da torcida.</div><a href="#r6">Ver na cronologia ↑</a></div>
+      <div class="lore-card">
+<img alt="O Recanto do Herói" class="lore-img" loading="lazy" src="assets/recanto-heroi.jpg"/>
+<h3>Recanto do Herói</h3>
+<div class="lore-role">Capítulo 7</div>
+<div class="lore-desc">Um hotel isolado onde Chris conhece Dalila — e onde o passado de outros personagens começa a alcançá-lo.</div>
+<a href="#r7">Ver na cronologia ↑</a></div>
+</div>
+</div>
+</section>
+<div class="ornament-divider"><svg viewbox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="1" x1="0" x2="80" y1="8" y2="8"></line><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"></path><line stroke="currentColor" stroke-width="1" x1="120" x2="200" y1="8" y2="8"></line></svg></div>
 <section id="personagens">
-  <div class="wrap">
-    <div class="section-head"><h2>Personagens</h2></div>
-    <p class="section-intro">Descrições baseadas apenas no que já foi publicado.</p>
-    <div class="lore-grid character-grid">
+<div class="wrap">
+<div class="section-head"><h2>Personagens</h2></div>
+<p class="section-intro">Descrições baseadas apenas no que já foi publicado.</p>
+<div class="elenco-wrap"><div aria-label="Personagens do Universo" class="lore-grid character-grid" id="elenco" role="region" tabindex="0">
 
       <div class="lore-card">
-        <img class="lore-img" src="assets/chris-portrait.jpg" alt="Chris, protagonista de As Crônicas do Abismo" loading="lazy">
-        <h3>Chris</h3>
-        <div class="lore-role">Protagonista · Agente do NIL</div>
-        <div class="lore-desc">Narra a história em primeira pessoa. Direto, econômico nas palavras, resolve as coisas na ação mais do que na conversa. Cabelo castanho-claro ondulado, olhos azuis, sempre com o mesmo sobretudo preto.</div>
-      </div>
+<img alt="Chris, protagonista de As Crônicas do Abismo" class="lore-img" loading="lazy" src="assets/chris-portrait.jpg"/>
+<h3>Chris</h3>
+<div class="lore-role">Protagonista · Agente do NIL</div>
+<div class="lore-desc">Narra a história em primeira pessoa. Direto, econômico nas palavras, resolve as coisas na ação mais do que na conversa. Cabelo castanho-claro ondulado, olhos azuis, sempre com o mesmo sobretudo preto.</div>
+</div>
 
       <div class="lore-card">
-        <img class="lore-img" src="assets/reeves-portrait.jpg" alt="Reeves, parceiro de Chris" loading="lazy">
-        <h3>Reeves</h3>
-        <div class="lore-role">Parceiro de Chris</div>
-        <div class="lore-desc">Calmo e metódico. A presença que equilibra os instintos mais impulsivos de Chris em campo.</div>
-      </div>
+<img alt="Reeves, parceiro de Chris" class="lore-img" loading="lazy" src="assets/reeves-portrait.jpg"/>
+<h3>Reeves</h3>
+<div class="lore-role">Parceiro de Chris</div>
+<div class="lore-desc">Calmo e metódico. A presença que equilibra os instintos mais impulsivos de Chris em campo.</div>
+</div>
 
       <div class="lore-card">
-        <img class="lore-img" src="assets/digor-portrait.jpg" alt="Digor, agente do NIL" loading="lazy">
-        <h3>Digor</h3>
-        <div class="lore-role">Agente do NIL</div>
-        <div class="lore-desc">Impulsivo e engraçado quando menos se espera. Tem o hábito de usar nomes falsos — e ninguém sabe ao certo quantos já usou.</div>
-      </div>
+<img alt="Digor, agente do NIL" class="lore-img" loading="lazy" src="assets/digor-portrait.jpg"/>
+<h3>Digor</h3>
+<div class="lore-role">Agente do NIL</div>
+<div class="lore-desc">Impulsivo e engraçado quando menos se espera. Tem o hábito de usar nomes falsos — e ninguém sabe ao certo quantos já usou.</div>
+</div>
 
       <div class="lore-card">
-        <img class="lore-img" src="assets/guillermo-portrait.jpg" alt="Guillermo Salvatierra, analista de evidências do NIL" loading="lazy">
-        <h3>Guillermo Salvatierra</h3>
-        <div class="lore-role">Analista de evidências do NIL</div>
-        <div class="lore-desc">Antigo parceiro de Chris em outras operações. Enquanto Digor arromba portas, Guillermo descobre quem as trancou — e por quê.</div>
-      </div>
+<img alt="Guillermo Salvatierra, analista de evidências do NIL" class="lore-img" loading="lazy" src="assets/guillermo-portrait.jpg"/>
+<h3>Guillermo Salvatierra</h3>
+<div class="lore-role">Analista de evidências do NIL</div>
+<div class="lore-desc">Antigo parceiro de Chris em outras operações. Enquanto Digor arromba portas, Guillermo descobre quem as trancou — e por quê.</div>
+</div>
 
       <div class="lore-card">
-        <img class="lore-img" src="assets/carlos-portrait.jpg" alt="Carlos Valverde, ex-superior de Chris no NIL" loading="lazy">
-        <h3>Carlos Valverde</h3>
-        <div class="lore-role">Ex-superior de Chris no NIL</div>
-        <div class="lore-desc">Conhece os corredores escuros da instituição por dentro. Fala pouco — e quando fala, prefere metáforas a respostas diretas.</div>
-      </div>
+<img alt="Carlos Valverde, ex-superior de Chris no NIL" class="lore-img" loading="lazy" src="assets/carlos-portrait.jpg"/>
+<h3>Carlos Valverde</h3>
+<div class="lore-role">Ex-superior de Chris no NIL</div>
+<div class="lore-desc">Conhece os corredores escuros da instituição por dentro. Fala pouco — e quando fala, prefere metáforas a respostas diretas.</div>
+</div>
 
-    </div>
-  </div>
+      <div class="lore-card"><div aria-hidden="true" class="lore-img sigla">TS</div><h3>Thomas Sullivan</h3><div class="lore-role">Chefe de Chris</div><div class="lore-desc">É dele a ligação que Chris recebe no estádio, no capítulo 06.</div></div></div><button aria-controls="elenco" aria-label="Personagem anterior" class="carousel-nav prev" type="button">‹</button><button aria-controls="elenco" aria-label="Próximo personagem" class="carousel-nav next" type="button">›</button></div>
+</div>
 </section>
+<script>
+(() => {
+  const timeline = document.querySelector('#cronologia .registros')
+  const entries = timeline.querySelectorAll('details')
+  const filters = document.querySelectorAll('#cronologia .filtros button')
 
-<div class="ornament-divider"><svg viewBox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="80" y2="8" stroke="currentColor" stroke-width="1"/><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"/><line x1="120" y1="8" x2="200" y2="8" stroke="currentColor" stroke-width="1"/></svg></div>
+  function updateProgress() {
+    const { top, height } = timeline.getBoundingClientRect()
+    const progress = Math.max(0, Math.min(height, innerHeight * 0.6 - top))
+    timeline.style.setProperty('--progress', progress + 'px')
+  }
 
-<section>
-  <div class="wrap">
-    <div class="section-head"><h2>Lugares</h2></div>
-    <div class="lore-grid">
+  function filterEntries(type) {
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === type))
+    entries.forEach(entry => {
+      entry.hidden = type !== 'todos' && !entry.classList.contains(type)
+    })
+    updateProgress()
+  }
 
-      <div class="lore-card">
-        <img class="lore-img" src="assets/portoes-inferno.jpg" alt="Os Portões do Inferno" loading="lazy">
-        <h3>Portões do Inferno</h3>
-        <div class="lore-role">Capítulo 1</div>
-        <div class="lore-desc">A passagem de água entre penhascos que todo agente do Núcleo teme mais do que qualquer inimigo. A travessia é feita num barco de madeira escura, motor a diesel, sem nome pintado no casco.</div>
-      </div>
+  filters.forEach(button => {
+    button.addEventListener('click', () => filterEntries(button.dataset.filter))
+  })
+  window.addEventListener('scroll', updateProgress, {passive:true})
+  window.addEventListener('resize', updateProgress)
+  new ResizeObserver(updateProgress).observe(timeline)
 
-      <div class="lore-card">
-        <img class="lore-img" src="assets/saint-irvine-local.jpg" alt="O navio Saint Irvine" loading="lazy">
-        <h3>St. Irvine</h3>
-        <div class="lore-role">Capítulo 2</div>
-        <div class="lore-desc">Um grande navio de cruzeiro onde a geografia interna se comporta de forma anômala perto das áreas afetadas pela água dos Portões.</div>
-      </div>
+  function revealEntry(hash) {
+    const entry = document.getElementById(hash.slice(1))
+    if (!entry || !timeline.contains(entry) || !entry.matches('details')) return
+    if (entry.hidden) filterEntries('todos')
+    entry.open = true
+    entry.scrollIntoView({block:'start'})
+  }
+  document.querySelectorAll('#lugares a[href^="#r"]').forEach(link => {
+    link.addEventListener('click', () => revealEntry(link.hash))
+  })
+  window.addEventListener('hashchange', () => revealEntry(location.hash))
+  revealEntry(location.hash)
 
-      <div class="lore-card">
-        <img class="lore-img" src="assets/recanto-heroi.jpg" alt="O Recanto do Herói" loading="lazy">
-        <h3>Recanto do Herói</h3>
-        <div class="lore-role">Capítulo 7</div>
-        <div class="lore-desc">Um hotel isolado onde Chris conhece Dalila — e onde o passado de outros personagens começa a alcançá-lo.</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="ornament-divider"><svg viewBox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="80" y2="8" stroke="currentColor" stroke-width="1"/><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"/><line x1="120" y1="8" x2="200" y2="8" stroke="currentColor" stroke-width="1"/></svg></div>
-
-<section>
-  <div class="wrap">
-    <div class="section-head"><h2>Linha do tempo</h2></div>
-    <p class="section-intro">Na ordem em que a história acontece — não na ordem de lançamento.</p>
-    <div class="timeline">
-
-      <div class="tl-item">
-        <div class="tl-label">Dossiê 02</div>
-        <div class="tl-title">A Primeira Regra</div>
-        <div class="tl-desc">Passado indefinido, anterior a tudo. A origem da primeira regra do Núcleo.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Dossiê 01</div>
-        <div class="tl-title">Vida Emprestada</div>
-        <div class="tl-desc">Tempo indefinido, anterior aos capítulos atuais. Um agente assume a identidade de um colega morto.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 1</div>
-        <div class="tl-title">Depois dos Portões</div>
-        <div class="tl-desc">Chris e Reeves atravessam os Portões do Inferno rumo ao St. Irvine.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Dossiê 03</div>
-        <div class="tl-title">Arquivo 00:27</div>
-        <div class="tl-desc">Um arquivo apagado reaparece às 00:27 — depois da travessia e antes da missão a bordo do St. Irvine.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 2</div>
-        <div class="tl-title">Saint Irvine</div>
-        <div class="tl-desc">Uma missão de extração a bordo do navio se torna algo muito mais estranho.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 3</div>
-        <div class="tl-title">Antes que Anoiteça</div>
-        <div class="tl-desc">Um aviso simples. Uma cidade que parecia esperar por eles.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Dossiê 04</div>
-        <div class="tl-title">A Avaliação</div>
-        <div class="tl-desc">Depois de uma missão, uma avaliação de rotina toca no que ficou fora do relatório.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 4</div>
-        <div class="tl-title">Perito Forense</div>
-        <div class="tl-desc">Uma mensagem de Digor leva Chris a um caso que nunca deveria ter voltado.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 5</div>
-        <div class="tl-title">Sala 27</div>
-        <div class="tl-desc">Um corredor de portas numeradas e nenhuma saída óbvia.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 6</div>
-        <div class="tl-title">Enquanto o jogo continua</div>
-        <div class="tl-desc">No estádio, um grito de socorro se perde no meio da torcida.</div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-label">Capítulo 7</div>
-        <div class="tl-title">Recanto do Herói</div>
-        <div class="tl-desc">Chris conhece Dalila. Rock investiga a morte do próprio pai.</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="ornament-divider"><svg viewBox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="8" x2="80" y2="8" stroke="currentColor" stroke-width="1"/><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"/><line x1="120" y1="8" x2="200" y2="8" stroke="currentColor" stroke-width="1"/></svg></div>
-
-<section>
-  <div class="wrap">
-    <div class="playlist-callout">
-      <img src="assets/modo-maratona.jpg" alt="Modo Maratona — As Crônicas do Abismo" loading="lazy">
-      <div class="playlist-callout-copy">
-        <div class="subscribe-kicker">ORDEM CRONOLÓGICA</div>
-        <h3>Entre no Modo Maratona</h3>
-        <p>Ouça capítulos e Dossiês na ordem em que os acontecimentos se encaixam dentro do universo.</p>
-        <a class="btn btn-primary" href="https://youtube.com/playlist?list=PLfdbxoCQj9qI&amp;si=ltoP2_b7OqqzTjTp" target="_blank" rel="noopener">Assistir à playlist</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+  const track = document.getElementById('elenco')
+  const [prev, next] = track.parentElement.querySelectorAll('button')
+  function syncControls() {
+    prev.disabled = track.scrollLeft < 2
+    next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft < 2
+  }
+  function move(direction) {
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollBy({left:step * direction, behavior:reduced ? 'instant' : 'smooth'})
+  }
+  prev.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      move(event.key === 'ArrowRight' ? 1 : -1)
+    }
+  })
+  track.addEventListener('scroll', syncControls)
+  new ResizeObserver(syncControls).observe(track)
+  syncControls()
+})()
+</script>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
