@@ -904,3 +904,15 @@ section{padding:64px 0;}
   .home-hero .hero-mark{height:54px;margin:0 auto 12px;}
   .home-hero .hero-text .kicker{font-size:10px;letter-spacing:.17em;}
 }
+
+/* Do Outro Lado */
+#do-outro-lado{background:radial-gradient(ellipse at 38% 50%,#123043,#080e14 72%);scroll-margin-top:70px}
+.outra-perspectiva{display:grid;grid-template-columns:1fr 1fr 1.8fr;align-items:center;gap:22px;max-width:780px;margin:auto}
+.outra-perspectiva img{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;border:1px solid #33586c}
+.outra-perspectiva small{color:#97d8fa;letter-spacing:.1em;text-transform:uppercase}
+.outra-perspectiva h3{font:700 23px Cinzel,serif;margin:10px 0}
+.outra-perspectiva p{color:#c3d2db;line-height:1.6;margin-bottom:16px}
+@media(max-width:670px){
+ .outra-perspectiva{grid-template-columns:1fr 1fr;gap:14px;max-width:380px}
+ .outra-perspectiva>div{grid-column:1/-1}
+}

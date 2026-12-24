@@ -193,6 +193,13 @@ section[id],#estadio,#cronologia details{scroll-margin-top:80px}
 #cronologia .registros:after{pointer-events:none}
 #cronologia .registros:before{pointer-events:none}
 #elenco:focus-visible, #cronologia summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#cronologia details.outro{--accent:#94daff;background:linear-gradient(105deg,#164663,#0b2031);border-color:#397eaa}
+#cronologia details.outro:before{border-radius:0;background:#75cfff}
+#cronologia details.outro[open],#cronologia details.outro:hover{border-color:var(--accent)}
+#cronologia .outro summary img{object-position:center 11%}
+#cronologia .outro summary p{color:#d2e4ef}
+#cronologia .filtros{display:flex;flex-wrap:wrap;justify-content:center}
+@media(max-width:530px){#cronologia .filtros button{width:48%}}
 </style>
 </head>
 <body id="inicio">
@@ -233,14 +240,14 @@ section[id],#estadio,#cronologia details{scroll-margin-top:80px}
 <div class="playlist-callout-copy">
 <div class="subscribe-kicker">ORDEM CRONOLÓGICA</div>
 <h3>Entre no Modo Maratona</h3>
-<p>Ouça capítulos e Dossiês na ordem em que os acontecimentos se encaixam dentro do universo.</p>
+<p>Acompanhe os capítulos, os vídeos de Do Outro Lado e os Dossiês na ordem dos acontecimentos.</p>
 <a class="btn btn-primary" href="https://youtube.com/playlist?list=PLfdbxoCQj9qI&amp;si=ltoP2_b7OqqzTjTp" rel="noopener" target="_blank">Assistir à playlist</a>
 </div>
 </div>
 </div>
 </section>
 <div class="ornament-divider"><svg viewbox="0 0 200 16" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="1" x1="0" x2="80" y1="8" y2="8"></line><path d="M100 2 L106 8 L100 14 L94 8 Z" fill="currentColor"></path><line stroke="currentColor" stroke-width="1" x1="120" x2="200" y1="8" y2="8"></line></svg></div>
-<section id="cronologia"><header><img alt="" src="assets/logo-mark.png"/><small>Núcleo de Inteligência Liminar</small><h2>Cronologia do Abismo</h2><p>Capítulos e dossiês na ordem dos acontecimentos.</p></header><div aria-label="Filtrar cronologia" class="filtros" role="group"><button aria-pressed="true" data-filter="todos">Todos · 11</button><button aria-pressed="false" data-filter="cap">Capítulos · 7</button><button aria-pressed="false" data-filter="doc">Dossiês · 4</button></div><div class="registros">
+<section id="cronologia"><header><img alt="" src="assets/logo-mark.png"/><small>Núcleo de Inteligência Liminar</small><h2>Cronologia do Abismo</h2><p>Capítulos, Do Outro Lado e Dossiês na ordem dos acontecimentos.</p></header><div aria-label="Filtrar cronologia" class="filtros" role="group"><button aria-pressed="true" data-filter="todos">Todos · 12</button><button aria-pressed="false" data-filter="cap">Capítulos · 7</button><button aria-pressed="false" data-filter="outro">Do Outro Lado · 1</button><button aria-pressed="false" data-filter="doc">Dossiês · 4</button></div><div class="registros">
     <details class="doc" id="r9">
       <summary><img alt="" loading="lazy" src="assets/dossie02-cover.jpg" style="object-position:center 32%"/><div><small>Dossiê 02</small><h3>A Primeira Regra</h3><p>Passado indefinido, anterior a tudo. A origem da primeira regra do Núcleo.</p></div></summary>
       <div class="dados"><span></span><a href="https://youtube.com/shorts/zdOzHu4Y1s4">Ouvir no YouTube →</a></div>
@@ -280,6 +287,10 @@ section[id],#estadio,#cronologia details{scroll-margin-top:80px}
     <details class="cap" id="r6" open="">
       <summary><img alt="" loading="lazy" src="assets/estadio.jpg"/><div><small>Capítulo 06</small><h3>Enquanto o jogo continua</h3><p>No estádio, um grito de socorro se perde no meio da torcida.</p></div></summary>
       <div class="dados"><span>Chris, Guillermo e Thomas Sullivan · <a href="#estadio">Estádio ↓</a></span><a href="capitulo-06.html">Acessar capítulo →</a></div>
+    </details>
+    <details class="outro" id="do-outro-lado-01">
+      <summary><img alt="" loading="lazy" src="assets/do-outro-lado-01.jpg"><div><small>Do Outro Lado 01</small><h3>A Segunda Pergunta</h3><p>No estádio, Lucy pergunta a um homem se ele viaja sozinho. A primeira resposta não basta.</p></div></summary>
+      <div class="dados"><span>Lucy · <a href="#estadio">Estádio ↓</a></span><a href="https://youtube.com/shorts/6jvnJ_BJng0">Assistir no YouTube →</a></div>
     </details>
     <details class="cap" id="r7">
       <summary><img alt="" loading="lazy" src="assets/recanto-heroi.jpg"/><div><small>Capítulo 07</small><h3>Recanto do Herói</h3><p>Chris conhece Dalila. Rock investiga a morte do próprio pai.</p></div></summary>
